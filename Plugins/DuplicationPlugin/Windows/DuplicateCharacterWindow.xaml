@@ -1,0 +1,167 @@
+<ctrl:FrostyDockableWindow x:Class="DuplicationPlugin.Windows.DuplicateCharacterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DuplicationPlugin.Windows"
+        xmlns:ctrl="clr-namespace:Frosty.Controls;assembly=FrostyControls"
+        mc:Ignorable="d"
+        Title="Duplicate Character" Width="520" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/FrostyControls;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource WindowBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="38"/>
+        </Grid.RowDefinitions>
+
+        <!-- ══ CHARACTER ════════════════════════════════════════════════════ -->
+        <GroupBox Grid.Row="0" Header="Character" Margin="5,5,5,3"
+                  Foreground="{StaticResource FontColor}">
+            <Grid Margin="5,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="185"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="28"/>
+                </Grid.RowDefinitions>
+
+                <Label Grid.Row="0" Grid.Column="0" Content="Reference Character:"
+                       FontFamily="Global User Interface" VerticalAlignment="Center"/>
+                <ComboBox Grid.Row="0" Grid.Column="1" x:Name="referenceCharacterCombo"
+                          Margin="4,3" FontFamily="Global User Interface"/>
+
+                <Label Grid.Row="1" Grid.Column="0" Content="Character Type:"
+                       FontFamily="Global User Interface" VerticalAlignment="Center"/>
+                <ComboBox Grid.Row="1" Grid.Column="1" x:Name="characterTypeCombo"
+                          Margin="4,3" FontFamily="Global User Interface"/>
+
+                <Label Grid.Row="2" Grid.Column="0" Content="Gameplay Identifier:"
+                       FontFamily="Global User Interface" VerticalAlignment="Center"/>
+                <ComboBox Grid.Row="2" Grid.Column="1" x:Name="gameplayIdentifierCombo"
+                          Margin="4,3" FontFamily="Global User Interface"/>
+
+                <Label Grid.Row="3" Grid.Column="0" Content="Display Name:"
+                       FontFamily="Global User Interface" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="displayNameBox"
+                         Margin="4,3" Padding="4" FontFamily="Global User Interface"
+                         BorderThickness="1" TextChanged="DisplayNameBox_TextChanged"/>
+
+                <Label Grid.Row="4" Grid.Column="0" Content="File Name:"
+                       FontFamily="Global User Interface" VerticalAlignment="Center"/>
+                <Grid Grid.Row="4" Grid.Column="1" Margin="4,3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" x:Name="fileNameBox"
+                             Padding="4" FontFamily="Global User Interface" BorderThickness="1"/>
+                    <CheckBox Grid.Column="1" x:Name="autoFileNameCheck" Content="Auto"
+                              IsChecked="True" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                </Grid>
+            </Grid>
+        </GroupBox>
+
+        <!-- ══ DIRECTORIES ══════════════════════════════════════════════════ -->
+        <GroupBox Grid.Row="1" Header="Directories" Margin="5,3,5,3"
+                  Foreground="{StaticResource FontColor}">
+            <Grid Margin="5,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="185"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="28"/>
+                </Grid.RowDefinitions>
+
+                <Label Grid.Row="0" Grid.Column="0" Content="Root Directory:"
+                       FontFamily="Global User Interface" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="rootDirectoryBox"
+                         Margin="4,3" Padding="4" FontFamily="Global User Interface" BorderThickness="1"/>
+
+                <Label Grid.Row="1" Grid.Column="0" Content="Kit Directory:"
+                       FontFamily="Global User Interface" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="kitDirectoryBox"
+                         Margin="4,3" Padding="4" FontFamily="Global User Interface" BorderThickness="1"/>
+
+                <Label Grid.Row="2" Grid.Column="0" Content="Autoplayer Kit Directory:"
+                       FontFamily="Global User Interface" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="autoplayerKitDirectoryBox"
+                         Margin="4,3" Padding="4" FontFamily="Global User Interface" BorderThickness="1"/>
+
+                <Label Grid.Row="3" Grid.Column="0" Content="Prefabs Directory:"
+                       FontFamily="Global User Interface" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="prefabsDirectoryBox"
+                         Margin="4,3" Padding="4" FontFamily="Global User Interface" BorderThickness="1"/>
+
+                <Label Grid.Row="4" Grid.Column="0" Content="Health Affectors Directory:"
+                       FontFamily="Global User Interface" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="4" Grid.Column="1" x:Name="healthDirectoryBox"
+                         Margin="4,3" Padding="4" FontFamily="Global User Interface" BorderThickness="1"/>
+
+                <Label Grid.Row="5" Grid.Column="0" Content="VUR Directory:"
+                       FontFamily="Global User Interface" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="5" Grid.Column="1" x:Name="vurDirectoryBox"
+                         Margin="4,3" Padding="4" FontFamily="Global User Interface" BorderThickness="1"/>
+
+                <Label Grid.Row="6" Grid.Column="0" Content="Metadata Directory:"
+                       FontFamily="Global User Interface" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="6" Grid.Column="1" x:Name="metadataDirectoryBox"
+                         Margin="4,3" Padding="4" FontFamily="Global User Interface" BorderThickness="1"/>
+
+                <Label Grid.Row="7" Grid.Column="0" Content="Portrait Directory:"
+                       FontFamily="Global User Interface" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="7" Grid.Column="1" x:Name="portraitDirectoryBox"
+                         Margin="4,3" Padding="4" FontFamily="Global User Interface" BorderThickness="1"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- ══ OPTIONS ══════════════════════════════════════════════════════ -->
+        <GroupBox Grid.Row="2" Header="Options" Margin="5,3,5,3"
+                  Foreground="{StaticResource FontColor}">
+            <StackPanel Margin="8,6" Orientation="Vertical">
+                <CheckBox x:Name="createAutoPlayerCheck"    Content="Create AutoPlayer Version"              Margin="0,3" FontFamily="Global User Interface"/>
+                <CheckBox x:Name="duplicateBlueprintsCheck" Content="Duplicate Blueprints"                   Margin="0,3" FontFamily="Global User Interface"/>
+                <CheckBox x:Name="duplicateVURsCheck"       Content="Duplicate VURs"                         Margin="0,3" FontFamily="Global User Interface"/>
+                <CheckBox x:Name="duplicateSingleVURCheck"  Content="Duplicate Single VUR"                   Margin="0,3" FontFamily="Global User Interface"/>
+                <Separator Margin="0,5"/>
+                <CheckBox x:Name="duplicateAudioCheck"      Content="Duplicate Audio (VO / SoundWaveAssets)" Margin="0,3" FontFamily="Global User Interface"/>
+                <CheckBox x:Name="patchVoiceOverLogicCheck" Content="Patch VoiceOverLogicAsset"              Margin="0,3" FontFamily="Global User Interface"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- ══ BUTTONS ══════════════════════════════════════════════════════ -->
+        <Border Grid.Row="3">
+            <Grid Margin="8">
+                <Button x:Name="cancelButton" Content="Cancel"
+                        HorizontalAlignment="Left" Width="75"
+                        Click="CancelButton_Click"/>
+                <Button x:Name="duplicateButton" Content="Duplicate"
+                        HorizontalAlignment="Right" Width="80"
+                        IsDefault="True" Click="DuplicateButton_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</ctrl:FrostyDockableWindow>
